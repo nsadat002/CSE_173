@@ -1,0 +1,57 @@
+# Dhaka bus network: one row = one direct two-way bus link.
+# Columns: stop_a, stop_b, km (approximate distance in kilometres).
+# Lines starting with # are comments and are ignored by the program.
+# NOTE: distances are rough estimates. Replace them with measured values
+# (Google Maps, BRTA / DTCA route data, or your own survey) for real results.
+stop_a,stop_b,km
+# --- North: Uttara, Airport, Khilkhet, Kuril ---
+Uttara,Airport,5.0
+Airport,Khilkhet,2.0
+Airport,Kuril,2.5
+Khilkhet,Kuril,2.5
+Airport,Banani,4.0
+# --- North-east: Bashundhara, Badda, Gulshan, Banani ---
+Kuril,Bashundhara,1.5
+Kuril,Badda,3.5
+Bashundhara,Badda,3.0
+Badda,Gulshan 1,3.0
+Badda,Rampura,3.5
+Gulshan 1,Gulshan 2,1.5
+Gulshan 2,Banani,2.0
+Banani,Mohakhali,1.5
+Gulshan 1,Mohakhali,3.0
+# --- Central-north: Tejgaon, Farmgate, Karwan Bazar, Rampura, Malibagh ---
+Mohakhali,Tejgaon,1.5
+Tejgaon,Farmgate,2.0
+Farmgate,Karwan Bazar,1.0
+Rampura,Malibagh,2.0
+Malibagh,Karwan Bazar,4.0
+Malibagh,Kamalapur,3.0
+# --- North-west: Mirpur, Agargaon, Shyamoli ---
+Farmgate,Agargaon,2.0
+Agargaon,Shyamoli,1.5
+Agargaon,Mirpur 10,4.5
+Mirpur 10,Mirpur 1,2.5
+Mirpur 1,Shyamoli,4.0
+Mirpur 10,Mirpur 14,2.5
+Mirpur 10,Uttara,9.0
+# --- West / south-west: Mohammadpur, Asad Gate, Dhanmondi, New Market ---
+Shyamoli,Asad Gate,1.5
+Asad Gate,Mohammadpur,1.5
+Asad Gate,Dhanmondi,3.0
+Mohammadpur,Dhanmondi,2.5
+Dhanmondi,Farmgate,3.0
+Dhanmondi,New Market,1.5
+# --- Old Dhaka / Motijheel: Shahbag, Paltan, Gulistan, Sadarghat, Jatrabari ---
+New Market,Shahbag,2.5
+New Market,Gulistan,2.5
+Shahbag,Karwan Bazar,2.5
+Shahbag,Paltan,1.5
+Paltan,Motijheel,1.0
+Paltan,Gulistan,1.0
+Motijheel,Kamalapur,1.5
+Motijheel,Jatrabari,3.5
+Kamalapur,Jatrabari,3.0
+Gulistan,Sadarghat,2.5
+Gulistan,Jatrabari,3.5
+Sadarghat,Jatrabari,4.0

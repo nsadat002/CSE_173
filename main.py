@@ -1,0 +1,152 @@
+"""
+Dhaka Bus Network as a Graph  -  main program
+---------------------------------------------
+Nodes  = bus stops / major areas
+Edges  = a direct bus link between two stops (weight = approximate distance in km)
+
+Computes:
+  1. Connectivity  (connected components + critical stops)
+  2. Shortest path (Dijkstra's algorithm)
+  3. Spanning tree (Minimum Spanning Tree using Kruskal + Union-Find)
+
+Project layout:
+  main.py                  this file: loads the data, prints the results
+  data/dhaka_routes.csv    All the bus links are saved here (stop_a, stop_b, km)
+  support/graph.py         Graph class + CSV loader
+  support/algorithms.py    BFS, Dijkstra, Union-Find, Kruskal
+
+Run:  python main.py      (Python 3.8 or newer, no extra libraries)
+"""
+
+import sys
+from pathlib import Path
+
+from support.graph import load_graph_from_csv
+from support.algorithms import (
+    find_components,
+    count_components,
+    find_critical_stops,
+    dijkstra,
+    kruskal_mst,
+)
+
+# The CSV is found relative to this file, so the program works from any folder.
+DATA_FILE = Path(__file__).resolve().parent / "data" / "dhaka_routes.csv"
+
+
+# =====================================================================
+# REPORTING (printing the results)
+# =====================================================================
+
+def print_overview(g):
+    print("==================== NETWORK OVERVIEW ====================")
+    print(f"Stops (vertices): {g.size()}")
+    print(f"Bus links (edges): {len(g.edges)}")
+
+    # Sort stops by number of direct links (degree) to find the busiest hubs
+    ids = sorted(range(g.size()), key=lambda i: len(g.adj[i]), reverse=True)
+
+    print("Top 5 hub stops (most direct links):")
+    for i in ids[:5]:
+        print(f"  {g.names[i]} -> {len(g.adj[i])} links")
+    print()
+
+
+def print_connectivity(g):
+    print("==================== CONNECTIVITY ====================")
+    count = count_components(find_components(g))
+    print(f"Connected components: {count}")
+    if count == 1:
+        print("The network is CONNECTED: you can travel between any two stops.")
+    else:
+        print("The network is NOT connected: some stops are cut off from others.")
+    print()
+
+    # Critical stops: removing them splits the network further
+    print("Critical stops (if closed, the network splits):")
+    critical = find_critical_stops(g)
+    if not critical:
+        print("  None.")
+    for v, parts in critical:
+        print(f"  {g.names[v]} -> network would split into {parts} parts")
+    print()
+
+
+def print_path(g, start, end):
+    src = g.get_id(start)
+    dst = g.get_id(end)
+    if src == -1 or dst == -1:
+        print("  Unknown stop name. Check the spelling.")
+        return
+
+    result = dijkstra(g, src, dst)
+    if result is None:
+        print(f"  No route exists between {g.names[src]} and {g.names[dst]}")
+        return
+
+    distance, path = result
+    route_text = " -> ".join(g.names[i] for i in path)
+    print(f"  {route_text}")
+    print(f"  Total distance: {distance:.1f} km, stops passed: {len(path)}")
+
+
+def print_mst(g):
+    print("==================== MINIMUM SPANNING TREE ====================")
+    tree = kruskal_mst(g)
+    total = 0.0
+    for u, v, km in tree:
+        print(f"  {g.names[u]:<14} -- {g.names[v]:<14} {km:.1f} km")
+        total += km
+
+    whole_network = sum(km for _u, _v, km in g.edges)
+    print(f"Edges in tree: {len(tree)} (a tree on {g.size()} stops needs exactly {g.size() - 1})")
+    print(f"Total length of tree: {total:.1f} km (whole network: {whole_network:.1f} km)")
+    print("Meaning: these are the links that keep every stop reachable with the least total road length.")
+    print()
+
+
+# =====================================================================
+# MAIN
+# =====================================================================
+
+def main():
+    try:
+        g = load_graph_from_csv(DATA_FILE)
+    except FileNotFoundError:
+        print(f"Error: data file not found: {DATA_FILE}")
+        sys.exit(1)
+    except ValueError as err:
+        print(f"Error in data file: {err}")
+        sys.exit(1)
+
+    print_overview(g)
+    print_connectivity(g)
+
+    print("==================== SHORTEST PATH (examples) ====================")
+    print_path(g, "Uttara", "Motijheel")
+    print_path(g, "Mirpur 1", "Sadarghat")
+    print_path(g, "Bashundhara", "Dhanmondi")
+    print()
+
+    print_mst(g)
+
+    # Interactive mode
+    print("==================== TRY YOUR OWN ROUTE ====================")
+    print("Type stop names (example: Uttara). Press Enter on an empty line to quit.")
+    while True:
+        try:
+            start = input("From: ")
+            if not start.strip():
+                break
+            end = input("To:   ")
+            if not end.strip():
+                break
+        except EOFError:                 # input ended (e.g. no keyboard input available)
+            break
+        print_path(g, start, end)
+        print()
+    print("Goodbye!")
+
+
+if __name__ == "__main__":
+    main()

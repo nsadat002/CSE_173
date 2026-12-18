@@ -1,0 +1,11 @@
+# Dhaka Bus Network project
+#
+# Python 3.8 or newer is required.
+#
+# This project uses library
+# 1.csv
+# 2.heapq
+# 3.math
+# 4.collections
+# 5.pathlib
+# 6.sys
