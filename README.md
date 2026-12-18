@@ -1,5 +1,12 @@
 # Dhaka Bus Network as a Graph
 
+## Group members
+
+- Sk Nazmus Sadat ( ID: 2322614642 )
+- Name 2 (ID)
+- Name 3 (ID)
+
+
 A Python project that models part of Dhaka's bus network as a weighted, undirected graph and analyses it with classic graph algorithms.
 
 - **Vertices (nodes):** bus stops / major areas (Uttara, Farmgate, Motijheel, ...)
@@ -72,7 +79,7 @@ Lines starting with `#` are comments. To add a new link or fix a distance, just 
 
 ### `others/` folder
 
-Place the final presentation (PPTX), final report (PDF), update presentation (PPTX), update report (PDF) and the one-minute demo video here.
+The final presentation (PPTX), final report (PDF), update presentation (PPTX), update report (PDF) and the one-minute demo video here.
 
 ## Complexity
 
@@ -86,13 +93,3 @@ Place the final presentation (PPTX), final report (PDF), update presentation (PP
 - The distances are **approximate estimates**, not surveyed values. For accurate results, replace them in `data/dhaka_routes.csv` with measured data (for example from Google Maps or BRTA / DTCA route data).
 - The graph covers only major areas of Dhaka, not every bus stop.
 - Distances are treated as the same in both directions, and travel time, traffic and bus frequency are not considered.
-
-## Group members
-
-- Sk Nazmus Sadat ( ID: 2322614642 )
-- Name 2 (ID)
-- Name 3 (ID)
-
-## Course
-
-Course name and code: _add here_
