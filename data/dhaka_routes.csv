@@ -1,8 +1,5 @@
 # Dhaka bus network: one row = one direct two-way bus link.
-# Columns: stop_a, stop_b, km (approximate distance in kilometres).
-# Lines starting with # are comments and are ignored by the program.
-# NOTE: distances are rough estimates. Replace them with measured values
-# (Google Maps, BRTA / DTCA route data, or your own survey) for real results.
+# Columns: stop_a, stop_b, km (approximate distance in kilometres). this are not real data
 stop_a,stop_b,km
 # --- North: Uttara, Airport, Khilkhet, Kuril ---
 Uttara,Airport,5.0
