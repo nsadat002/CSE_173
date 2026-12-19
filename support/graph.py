@@ -46,17 +46,17 @@ class Graph:
 
 def load_graph_from_csv(path):
     """
-    Reads a CSV file with the columns: stop_a, stop_b, km
+    Reads a CSV file with the columns. It will rad like stop_a, stop_b, km
     and returns a Graph.
 
     - Lines starting with '#' and blank lines are ignored.
     - Raises FileNotFoundError if the file does not exist.
-    - Raises ValueError (with the line number) if a row is wrong.
+    - Raises ValueError if a row is wrong.
     """
     g = Graph()
 
     with open(path, newline="", encoding="utf-8") as f:
-        # keep only real data lines (skip comments and blank lines)
+        # keep only real data lines. It will skip comments and blank lines.
         lines = [line for line in f if line.strip() and not line.lstrip().startswith("#")]
 
     reader = csv.DictReader(lines)
@@ -75,7 +75,7 @@ def load_graph_from_csv(path):
         except (TypeError, ValueError):
             raise ValueError(f"Data row {row_number}: distance '{row['km']}' is not a number")
         if km <= 0:
-            # Dijkstra needs non-negative weights; zero/negative distances make no sense here
+            # Dijkstra needs non negative weights. zero or negative distances make no sense here
             raise ValueError(f"Data row {row_number}: distance must be greater than 0")
 
         g.add_route(a, b, km)
