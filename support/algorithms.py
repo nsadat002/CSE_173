@@ -6,7 +6,7 @@ The three graph algorithms used by the project:
   3. Spanning tree  -> Kruskal's algorithm + Union-Find (DSU)
 """
 
-import heapq                      # priority queue (used by Dijkstra)
+import heapq                      # priority queue. i need it for Dijkstra as it use min heap
 import math                       # math.inf = infinity
 from collections import deque     # fast queue (used by BFS)
 
@@ -18,8 +18,8 @@ from collections import deque     # fast queue (used by BFS)
 def find_components(g, removed=-1):
     """
     Labels every stop with a component number using BFS.
-    'removed' is a stop to pretend does not exist (-1 = remove nothing).
-    Stops in the same component get the same label; the removed stop keeps -1.
+    'removed' is a stop to pretend does not exist. Here -1 = remove nothing.
+    Stops in the same component get the same label and the removed stop keeps -1.
     """
     n = g.size()
     comp = [-1] * n                  # -1 means "not visited yet"
