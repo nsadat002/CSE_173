@@ -4,7 +4,7 @@
 
 - Sk Nazmus Sadat ( ID: 2322614642 )
 - Name 2 (ID)
-- Name 3 (ID)
+- Zoheb Siddique ( ID: 2323739642 )
 
 
 A Python project that models part of Dhaka's bus network as a weighted, undirected graph and analyses it with classic graph algorithms.
