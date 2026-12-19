@@ -1,7 +1,7 @@
 """
 The Graph data structure and the function that fills it from a CSV file.
 
-Nodes  = bus stops / major areas
+Nodes  = bus stops or major areas
 Edges  = a direct bus link between two stops. Here weight = distance in km. Those are not real data. We assumed it
 """
 
