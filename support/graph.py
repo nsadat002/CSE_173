@@ -18,7 +18,7 @@ class Graph:
         self.edges = []       # every link exactly once: (u, v, km), used by Kruskal
 
     def add_stop(self, name):
-        """Adds a stop if it does not exist yet and returns its id."""
+        """ it adds a stop if it does not exist yet and returns its id."""
         key = name.strip().lower()
         if key in self.id_of:
             return self.id_of[key]
@@ -29,11 +29,11 @@ class Graph:
         return stop_id
 
     def add_route(self, a, b, km):
-        """Adds a two-way bus link between stops a and b."""
+        """it adds a two way bus link between stops a and b. caz we are designing a undirected graph"""
         u = self.add_stop(a)
         v = self.add_stop(b)
         self.adj[u].append((v, km))     # u -> v
-        self.adj[v].append((u, km))     # v -> u (buses run both ways)
+        self.adj[v].append((u, km))     # v -> u  caaz buses run both ways
         self.edges.append((u, v, km))   # stored once for Kruskal
 
     def size(self):
@@ -56,7 +56,7 @@ def load_graph_from_csv(path):
     g = Graph()
 
     with open(path, newline="", encoding="utf-8") as f:
-        # keep only real data lines. It will skip comments and blank lines.
+        #It will keep only real data lines. It will skip comments and blank lines.
         lines = [line for line in f if line.strip() and not line.lstrip().startswith("#")]
 
     reader = csv.DictReader(lines)
