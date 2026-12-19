@@ -1,21 +1,12 @@
 """
-Dhaka Bus Network as a Graph  -  main program
----------------------------------------------
-Nodes  = bus stops / major areas
-Edges  = a direct bus link between two stops (weight = approximate distance in km)
+Nodes  = bus stops or major areas
+Edges  = a direct bus link between two stops and here weight = approximate distance in km
 
 Computes:
   1. Connectivity  (connected components + critical stops)
   2. Shortest path (Dijkstra's algorithm)
   3. Spanning tree (Minimum Spanning Tree using Kruskal + Union-Find)
 
-Project layout:
-  main.py                  this file: loads the data, prints the results
-  data/dhaka_routes.csv    All the bus links are saved here (stop_a, stop_b, km)
-  support/graph.py         Graph class + CSV loader
-  support/algorithms.py    BFS, Dijkstra, Union-Find, Kruskal
-
-Run:  python main.py      (Python 3.8 or newer, no extra libraries)
 """
 
 import sys
@@ -121,12 +112,6 @@ def main():
 
     print_overview(g)
     print_connectivity(g)
-
-    print("==================== SHORTEST PATH (examples) ====================")
-    print_path(g, "Uttara", "Motijheel")
-    print_path(g, "Mirpur 1", "Sadarghat")
-    print_path(g, "Bashundhara", "Dhanmondi")
-    print()
 
     print_mst(g)
 
