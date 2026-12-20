@@ -109,6 +109,11 @@ def print_mst(g):
 # =====================================================================
 # MAIN
 # =====================================================================
+def print_stops(g):
+    print("Available stops:")
+    for name in sorted(g.names):
+        print(f"  {name}")
+    print()
 
 def main():
     try:
@@ -126,6 +131,7 @@ def main():
     print_mst(g)
 
     # Interactive mode
+    print_stops(g)
     print("==================== TRY YOUR OWN ROUTE ====================")
     print("Type stop names (example: Uttara). Press Enter on an empty line to quit.")
     while True:
