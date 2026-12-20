@@ -52,7 +52,17 @@ def print_connectivity(g):
     else:
         print("The network is NOT connected: some stops are cut off from others.")
     print()
-
+print("==================== EXAMPLE ROUTES ====================")
+    examples = [
+        ("Uttara", "Motijheel"),
+        ("Mirpur 1", "Sadarghat"),
+        ("Bashundhara", "Dhanmondi"),
+    ]
+    for start, end in examples:
+        print(f"{start} to {end}:")
+        print_path(g, start, end)
+        print()
+      
     # Critical stops: removing them splits the network further
     print("Critical stops (if closed, the network splits):")
     critical = find_critical_stops(g)
