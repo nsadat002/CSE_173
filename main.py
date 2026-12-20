@@ -10,6 +10,7 @@ Computes:
 """
 
 import sys
+import difflib
 from pathlib import Path
 
 from support.graph import load_graph_from_csv
@@ -77,7 +78,12 @@ def print_path(g, start, end):
     src = g.get_id(start)
     dst = g.get_id(end)
     if src == -1 or dst == -1:
-        print("  Unknown stop name. Check the spelling.")
+            print("  Unknown stop name. Kindly check the spelling.")
+        for typed in (start, end):
+            if g.get_id(typed) == -1:
+                close = difflib.get_close_matches(typed.strip().title(), g.names, n=3)
+                if close:
+                    print(f"  Did you mean: {', '.join(close)}?")
         return
 
     result = dijkstra(g, src, dst)
