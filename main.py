@@ -53,18 +53,8 @@ def print_connectivity(g):
     else:
         print("The network is NOT connected: some stops are cut off from others.")
     print()
-print("==================== EXAMPLE ROUTES ====================")
-    examples = [
-        ("Uttara", "Motijheel"),
-        ("Mirpur 1", "Sadarghat"),
-        ("Bashundhara", "Dhanmondi"),
-    ]
-    for start, end in examples:
-        print(f"{start} to {end}:")
-        print_path(g, start, end)
-        print()
-      
-    # Critical stops: removing them splits the network further
+  
+   # Critical stops: removing them splits the network further
     print("Critical stops (if closed, the network splits):")
     critical = find_critical_stops(g)
     if not critical:
@@ -78,7 +68,7 @@ def print_path(g, start, end):
     src = g.get_id(start)
     dst = g.get_id(end)
     if src == -1 or dst == -1:
-            print("  Unknown stop name. Kindly check the spelling.")
+        print("  Unknown stop name. Kindly check the spelling.")
         for typed in (start, end):
             if g.get_id(typed) == -1:
                 close = difflib.get_close_matches(typed.strip().title(), g.names, n=3)
@@ -109,17 +99,55 @@ def print_mst(g):
     print(f"Edges in tree: {len(tree)} (a tree on {g.size()} stops needs exactly {g.size() - 1})")
     print(f"Total length of tree: {total:.1f} km (whole network: {whole_network:.1f} km)")
     print("Meaning: these are the links that keep every stop reachable with the least total road length.")
+    print() 
+
+
+def print_statistics(g):
+    print("==================== NETWORK STATISTICS ====================")
+    n = g.size()
+    total = 0.0                  # sum of all shortest distances
+    pairs = 0                    # number of stop pairs counted
+    longest = 0.0                # the biggest shortest distance (the diameter)
+    longest_pairs = []           # which pairs have that distance
+    farthest = [0.0] * n         # for each stop, its farthest stop
+
+    for a in range(n):
+        for b in range(a + 1, n):            # b > a so each pair is counted once
+            result = dijkstra(g, a, b)
+            if result is None:
+                continue                     # no route between them
+            distance, _path = result
+            total += distance
+            pairs += 1
+            farthest[a] = max(farthest[a], distance)
+            farthest[b] = max(farthest[b], distance)
+            if distance > longest:
+                longest = distance
+                longest_pairs = [(a, b)]
+            elif distance == longest:
+                longest_pairs.append((a, b))
+
+    print(f"Stop pairs checked: {pairs}")
+    print(f"Average shortest distance: {total / pairs:.2f} km")
+    print(f"Network diameter: {longest:.1f} km")
+    for a, b in longest_pairs:
+        print(f"  {g.names[a]} to {g.names[b]}")
+
+    center = min(range(n), key=lambda i: farthest[i])
+    print(f"Most central stop: {g.names[center]} (farthest stop is {farthest[center]:.1f} km away)")
     print()
 
 
-# =====================================================================
-# MAIN
-# =====================================================================
 def print_stops(g):
     print("Available stops:")
     for name in sorted(g.names):
         print(f"  {name}")
     print()
+
+# =====================================================================
+# MAIN
+# =====================================================================
+
 
 def main():
     try:
@@ -134,8 +162,20 @@ def main():
     print_overview(g)
     print_connectivity(g)
 
+    print("==================== EXAMPLE ROUTES ====================")
+    examples = [
+        ("Uttara", "Motijheel"),
+        ("Mirpur 1", "Sadarghat"),
+        ("Bashundhara", "Dhanmondi"),
+    ]
+    for start, end in examples:
+        print(f"{start} to {end}:")
+        print_path(g, start, end)
+        print()
+      
     print_mst(g)
-
+    print_statistics(g)
+  
     # Interactive mode
     print_stops(g)
     print("==================== TRY YOUR OWN ROUTE ====================")
